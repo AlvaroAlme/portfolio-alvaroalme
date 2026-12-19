@@ -829,3 +829,45 @@ footer nav {
   color: var(--ink-soft);
   margin-top: 1rem;
 }
+
+/* Badge de beta cerrada: mismo molde que .wip-badge, en azul y sin pulso */
+.wip-badge--beta {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+
+.wip-badge--beta::before {
+  background: var(--brand);
+  animation: none;
+  box-shadow: none;
+}
+
+.btn-link {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.trajectory-role {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.9rem;
+}
+
+.trajectory-role span {
+  font-family: var(--font-data);
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+/* Tres proyectos: rejilla de 3 columnas (menos en pantallas estrechas) */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.project-card .btn {
+  white-space: nowrap;
+  padding-inline: 1.1rem;
+}

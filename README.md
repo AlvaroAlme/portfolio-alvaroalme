@@ -1,30 +1,40 @@
 # Portfolio · Alvaro Almecija Vicente
 
-Sitio web personal donde presento quién soy, mis habilidades y una selección de proyectos, pensado como carta de presentación para procesos de selección como desarrollador web.
+Mi portfolio personal: quién soy, qué sé hacer y los proyectos que he construido. Está pensado como carta de presentación para puestos junior de desarrollo web (frontend y UX/UI).
 
-## Tecnologías
+Versión publicada: https://alvaroalme.github.io/portfolio-alvaroalme/
 
-- HTML5
-- CSS3 (diseño responsive con media queries)
-- JavaScript (menú hamburguesa y funcionalidad de la interfaz)
+## Proyectos
 
-## Contenido
+| Proyecto | Qué es | Tecnologías | Enlaces |
+|---|---|---|---|
+| **Stockpot** | PWA para saber qué hay en la nevera, planificar las comidas y compartir la lista de la compra. Lee tickets del súper con Claude y tiene un ayudante de cocina con IA. Beta cerrada. | Node.js, Express, PostgreSQL, API de Claude | [Código](https://github.com/AlvaroAlme/stockpot) |
+| **Lente** | Agregador de noticias que compara la cobertura entre medios, verifica afirmaciones y analiza tono y sesgo con IA. | React, Node.js, Express, Gemini API | [Demo](https://alvaroalme.github.io/lente-noticias/) · [Código](https://github.com/AlvaroAlme/lente-noticias) |
+| **Finz** | Control de gastos e ingresos pensado para instalarse en el móvil. Vive en este repositorio, en `proyectos/control-de-gastos/`. | HTML, CSS, JavaScript | [Demo](https://alvaroalme.github.io/portfolio-alvaroalme/proyectos/control-de-gastos/landing.html) |
 
-- `index.html`: estructura de la página (inicio, sobre mí, proyectos, contacto).
-- `style.css`: estilos generales del sitio.
-- `mediaqueries.css`: adaptación responsive para móvil y tablet.
-- `script.js`: lógica del menú de navegación.
-- `assets/`: imágenes y CV en PDF.
+## Tecnologías del portfolio
 
-## Proyectos destacados
+HTML5, CSS3 (responsive con media queries) y JavaScript, sin frameworks ni paso de compilación. Tipografías: JetBrains Mono e Inter.
 
-La sección de proyectos enlaza a otros repositorios de este perfil:
+## Estructura
 
-## Cómo verlo
+- `index.html`: la página (inicio, sobre mí, experiencia, proyectos y contacto), con metadatos Open Graph para compartir el enlace.
+- `style.css`: estilos y variables de diseño.
+- `mediaqueries.css`: adaptación a tablet y móvil.
+- `script.js`: menú de navegación en móvil.
+- `assets/`: imágenes, logotipos, imagen de vista previa y CV en PDF.
+- `proyectos/`: código y recursos de los proyectos alojados aquí (Finz) y capturas de los demás.
 
-Al ser HTML/CSS/JS puro, basta con abrir `index.html` en el navegador, o servir la carpeta con cualquier servidor estático.
+## Cómo verlo en local
+
+No necesita instalación. Abre `index.html` en el navegador o sirve la carpeta con cualquier servidor estático:
+
+```bash
+python -m http.server 5500
+```
 
 ## Contacto
 
 - Email: a.almecija29@gmail.com
+- LinkedIn: [alvaroAlme](https://www.linkedin.com/in/alvaroAlme)
 - GitHub: [@AlvaroAlme](https://github.com/AlvaroAlme)
