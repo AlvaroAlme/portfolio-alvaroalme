@@ -13,12 +13,30 @@ const inputBuscadorAnalisis = document.getElementById("buscador-analisis");
 const btnLimpiarFiltros = document.getElementById("btn-limpiar-filtros");
 
 const CLAVE_STORAGE = "control-de-gastos.gastos";
+const conTilde = (categoria) => categoria === "Educacion" ? "Educación" : categoria;
 
 let gastos = cargarGastos();
 let idEnEdicion = null;
 
 let graficoCategorias = null;
 let graficoBalance = null;
+
+function leerGuardado(clave, porDefecto, esValido){
+    const crudo = localStorage.getItem(clave);
+    if(!crudo){
+        return porDefecto;
+    }
+    try{
+        const datos = JSON.parse(crudo);
+        if(esValido(datos)){
+            return datos;
+        }
+    } catch(error){
+        console.error(error);
+    }
+    localStorage.setItem(`${clave}.copia-danada`, crudo);
+    return porDefecto;
+}
 
 const COLORES_CATEGORIAS = [
     "#3b5d42", "#7a2e22", "#a8763e", "#4f6d7a", "#8a8c5f",
@@ -27,11 +45,7 @@ const COLORES_CATEGORIAS = [
 const CLAVE_STORAGE_COLORES = "control-de-gastos.coloresCategorias";
 
 function cargarColoresCategorias(){
-    const guardado = localStorage.getItem(CLAVE_STORAGE_COLORES);
-    if(!guardado){
-        return {};
-    }
-    return JSON.parse(guardado);
+    return leerGuardado(CLAVE_STORAGE_COLORES, {}, (d) => d !== null && typeof d === "object");
 }
 
 function guardarColoresCategorias(){
@@ -109,15 +123,13 @@ function actualizarGraficos(listaGastos){
 }
 
 function cargarGastos(){
-    const guardado = localStorage.getItem(CLAVE_STORAGE);
-    if(!guardado){
-        return [];
-    }
-    const datos = JSON.parse(guardado);
+    const esMovimiento = (m) => m && typeof m.fecha === "string" && typeof m.cantidad === "number" && typeof m.nombre === "string";
+    const datos = leerGuardado(CLAVE_STORAGE, [], (d) => Array.isArray(d) && d.every(esMovimiento));
     return datos.map((movimiento) => ({
         ...movimiento,
         tipo: movimiento.tipo ?? "gasto",
         fecha: normalizarFecha(movimiento.fecha),
+        categoria: conTilde(movimiento.categoria),
     }));
 }
 
@@ -156,7 +168,7 @@ const CATEGORIAS_POR_DEFECTO = [
     "Ropa",
     "Regalos",
     "Suministros",
-    "Educacion",
+    "Educación",
     "Ocio",
     "Salud",
     "Transporte",
@@ -167,11 +179,8 @@ const CATEGORIAS_POR_DEFECTO = [
 ];
 
 function cargarCategorias(){
-    const guardado = localStorage.getItem(CLAVE_STORAGE_CATEGORIAS);
-    if(!guardado){
-        return [...CATEGORIAS_POR_DEFECTO];
-    }
-    return JSON.parse(guardado);
+    return leerGuardado(CLAVE_STORAGE_CATEGORIAS, [...CATEGORIAS_POR_DEFECTO], Array.isArray)
+        .map(conTilde);
 }
 
 function guardarCategorias(){
@@ -274,7 +283,7 @@ btnCancelarEdicion.addEventListener("click", cancelarEdicion);
 
 
 function renderCategorias(){
-    selectFamilia.innerHTML = '<option value="" selected disabled>Selecciona una opcion</option>';
+    selectFamilia.innerHTML = '<option value="" selected disabled>Selecciona una opción</option>';
     for(const categoria of categorias){
         const opcion = document.createElement("option");
         opcion.value = categoria;
@@ -308,7 +317,7 @@ function escaparCampoCSV(texto){
 }
 
 function generarCSV(){
-    const cabecera = "Fecha;Nombre;Categoria;Tipo;Cantidad";
+    const cabecera = "Fecha;Nombre;Categoría;Tipo;Cantidad";
     const filas = gastos.map((gasto) => {
         return [
             escaparCampoCSV(gasto.fecha),
@@ -489,7 +498,7 @@ function renderAnalisis(){
 
     const maxCategoria = categoriaConMasGasto(totalesPorCategoria);
     const textoDestacado = document.getElementById("categoria-destacada");
-    textoDestacado.textContent = maxCategoria ? `Mas gasto en: ${maxCategoria[0]} (${maxCategoria[1].toFixed(2)}€)` : "Todavia no hay gastos.";
+    textoDestacado.textContent = maxCategoria ? `Más gasto en: ${maxCategoria[0]} (${maxCategoria[1].toFixed(2)}€)` : "Todavía no hay gastos.";
 
     actualizarGraficos(gastosFiltrados);
 }
@@ -537,7 +546,7 @@ form.addEventListener("submit", function (evento){
     const fecha = inputFecha.value;
 
     if ( textoCantidad === "" || isNaN(cantidad) || cantidad <= 0){
-        mensajeError.textContent = "Introduce una cantidad valida, mayor que 0";
+        mensajeError.textContent = "Introduce una cantidad válida, mayor que 0";
         return;
     }
     if(nombre === ""){
@@ -545,7 +554,7 @@ form.addEventListener("submit", function (evento){
         return;
     }
     if(categoria === ""){
-        mensajeError.textContent = "Selecciona una categoria.";
+        mensajeError.textContent = "Selecciona una categoría.";
         return;
     }
     if(fecha === ""){
